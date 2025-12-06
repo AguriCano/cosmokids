@@ -1,0 +1,30 @@
+.earth-orbit {
+  @apply relative w-full h-full;
+  animation: orbit 20s linear infinite;
+}
+
+.earth {
+  @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2;
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle at 30% 30%, #3B82F6, #1E40AF);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(138, 79, 255, 0.4);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50% { transform: translate(-50%, -50%) translateY(-10px); }
+}
+
+/* Twinkle stars (future use) */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}

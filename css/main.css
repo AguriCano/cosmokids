@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom properties for theming */
+:root {
+  --space-dark: #050C1A;
+  --space-blue: #0B1D3A;
+  --magic-purple: #8A4FFF;
+  --sunbeam-yellow: #FFD166;
+  --space-gray: #A0AEC0;
+}
+
+.theme-dark {
+  --bg-primary: var(--space-dark);
+  --bg-secondary: var(--space-blue);
+  --text-primary: white;
+  --text-secondary: var(--space-gray);
+}
+
+.theme-light {
+  --bg-primary: #F8FAFF;
+  --bg-secondary: #EDF2F7;
+  --text-primary: #1A202C;
+  --text-secondary: #4A5568;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Nunito', sans-serif;
+}
+
+.font-fredoka {
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* Theme classes */
+.theme-dark .bg-space-dark { background-color: var(--space-dark); }
+.theme-dark .bg-space-blue { background-color: var(--space-blue); }
+.theme-dark .text-space-gray { color: var(--space-gray); }
+.theme-dark .text-magic-purple { color: var(--magic-purple); }
+.theme-dark .border-magic-purple\/20 { border-color: var(--magic-purple) !important; }
+
+.theme-light .bg-space-dark { background-color: var(--bg-primary); }
+.theme-light .bg-space-blue { background-color: var(--bg-secondary); }
+.theme-light .text-space-gray { color: var(--text-secondary); }
+.theme-light .text-magic-purple { color: var(--magic-purple); }
+.theme-light .border-magic-purple\/20 { border-color: var(--magic-purple) !important; }
+
+/* Planet cards */
+.planet-card {
+  @apply bg-space-blue/30 rounded-xl p-4 text-center border border-magic-purple/10 hover:border-magic-purple/40 transition-all cursor-pointer;
+}
+
+.planet-card h4 {
+  @apply font-fredoka text-lg mb-1;
+}
+
+.planet-card .planet-icon {
+  @apply w-12 h-12 mx-auto mb-2;
+}

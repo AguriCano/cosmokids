@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CosmoKids Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --space-dark: #050C1A;
+      --space-blue: #0B1D3A;
+      --magic-purple: #8A4FFF;
+      --sunbeam-yellow: #FFD166;
+      --space-gray: #A0AEC0;
+    }
+    .theme-dark {
+      --bg-primary: var(--space-dark);
+      --bg-secondary: var(--space-blue);
+      --text-primary: white;
+      --text-secondary: var(--space-gray);
+    }
+    .theme-light {
+      --bg-primary: #F8FAFF;
+      --bg-secondary: #EDF2F7;
+      --text-primary: #1A202C;
+      --text-secondary: #4A5568;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Nunito', sans-serif;
+    }
+    .font-fredoka {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .earth-orbit {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: orbit 20s linear infinite;
+    }
+    .earth {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      background: radial-gradient(circle at 30% 30%, #3B82F6, #1E40AF);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(138, 79, 255, 0.4);
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes orbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+      50% { transform: translate(-50%, -50%) translateY(-10px); }
+    }
+    .planet-card {
+      background-color: rgba(11, 29, 58, 0.3);
+      border-radius: 1rem;
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid rgba(138, 79, 255, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .planet-card:hover {
+      border-color: rgba(138, 79, 255, 0.4);
+    }
+    .planet-card h4 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.125rem;
+      margin-bottom: 0.5rem;
+    }
+    .planet-card .planet-icon {
+      width: 3rem;
+      height: 3rem;
+      margin: 0 auto 0.5rem;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <div id="app" class="min-h-screen flex flex-col bg-space-dark text-white">
+    <!-- Header -->
+    <header class="sticky top-0 z-10 bg-space-blue p-4 shadow-md">
+      <div class="container mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="#8A4FFF" />
+            <circle cx="18" cy="4" r="1" fill="#FFD166" />
+          </svg>
+          <h1 class="text-xl font-fredoka font-bold text-magic-purple">CosmoKids</h1>
+        </div>
+        <button id="theme-toggle" class="p-2 rounded-full hover:bg-magic-purple/20">
+          <svg id="theme-icon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <!-- Main -->
+    <main class="flex-grow container mx-auto px-4 py-6">
+      <!-- Hero -->
+      <section class="text-center mb-10">
+        <div class="mx-auto mb-6 w-48 h-48 relative">
+          <div class="earth-orbit">
+            <div class="earth"></div>
+          </div>
+        </div>
+        <h2 class="text-2xl font-fredoka mb-2">Tap to Explore Space!</h2>
+        <p class="text-space-gray max-w-md mx-auto">Discover real planets through magical stories</p>
+      </section>
+      <!-- Today's Tale -->
+      <section id="daily-tale" class="bg-space-blue/30 rounded-2xl p-6 mb-8 border border-magic-purple/20">
+        <div class="flex justify-between items-start mb-4">
+          <h3 class="text-xl font-fredoka">🌟 Today's Tale</h3>
+          <span id="age-badge" class="px-3 py-1 bg-magic-purple/20 rounded-full text-sm font-nunito">🧒 Little Explorer</span>
+        </div>
+        <div id="tale-content" class="mb-6">
+          <div class="bg-gray-800/50 rounded-xl w-full h-48 mb-4 animate-pulse"></div>
+          <div class="space-y-3">
+            <div class="h-5 bg-gray-700 rounded w-3/4 animate-pulse"></div>
+            <div class="h-5 bg-gray-700 rounded w-full animate-pulse"></div>
+            <div class="h-5 bg-gray-700 rounded w-5/6 animate-pulse"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button id="narrate-btn" class="bg-magic-purple hover:bg-magic-purple/80 text-white px-5 py-3 rounded-xl font-nunito font-medium flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M3 10v4h4l5 5V5L7 10H3zm14-2v8l5-4-5-4z"/>
+            </svg>
+            Listen
+          </button>
+          <button id="save-btn" class="border border-magic-purple text-magic-purple hover:bg-magic-purple/10 px-5 py-3 rounded-xl font-nunito font-medium flex items-center gap-2">
+            <svg id="save-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            Save
+          </button>
+          <button id="facts-toggle" class="text-space-gray hover:text-white px-5 py-3 rounded-xl font-nunito font-medium flex items-center gap-2">
+            ▼ Real Facts
+          </button>
+        </div>
+        <div id="facts-panel" class="mt-4 p-4 bg-black/30 rounded-xl hidden">
+          <h4 class="font-fredoka mb-2">🪐 Real Data</h4>
+          <div id="facts-list" class="space-y-2 text-sm">
+            <p>Loading...</p>
+          </div>
+        </div>
+      </section>
+      <!-- Sky Map -->
+      <section>
+        <h3 class="text-xl font-fredoka mb-4">🌌 Sky Map</h3>
+        <div id="sky-map" class="grid grid-cols-3 gap-4">
+          <!-- Planets will be injected here -->
+        </div>
+      </section>
+    </main>
+    <!-- Footer / Nav -->
+    <nav class="bg-space-blue border-t border-magic-purple/20">
+      <div class="container mx-auto flex justify-around p-3">
+        <button class="flex flex-col items-center text-magic-purple">
+          <svg class="w-6 h-6 mb-1" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span class="text-xs font-nunito">Home</span>
+        </button>
+        <button class="flex flex-col items-center text-space-gray">
+          <svg class="w-6 h-6 mb-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span class="text-xs font-nunito">Map</span>
+        </button>
+        <button class="flex flex-col items-center text-space-gray">
+          <svg class="w-6 h-6 mb-1" fill="currentColor" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>
+          <span class="text-xs font-nunito">Favorites</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    // State management
+    let isDark = true;
+    let currentTale = null;
+    let favorites = [];
+    const FAVORITES_KEY = 'cosmokids_favorites';
+    const SOLAR_API = 'https://api.le-systeme-solaire.net/rest/bodies/';
+    const NASA_APOD_DEMO = 'https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY';
+
+    // Utility functions
+    function getFavorites() {
+      try {
+        const data = localStorage.getItem(FAVORITES_KEY);
+        return data ? JSON.parse(data) : [];
+      } catch (e) {
+        console.warn('Failed to read favorites from localStorage');
+        return [];
+      }
+    }
+
+    function toggleFavorite(planetId) {
+      const favorites = getFavorites();
+      const index = favorites.indexOf(planetId);
+      if (index > -1) {
+        favorites.splice(index, 1);
+      } else {
+        favorites.push(planetId);
+      }
+      try {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+        return favorites;
+      } catch (e) {
+        console.warn('Failed to save favorites');
+        return favorites;
+      }
+    }
+
+    function updateThemeIcon() {
+      const icon = document.getElementById('theme-icon');
+      if (!icon) return;
+      icon.innerHTML = isDark 
+        ? `<path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z" />`
+        : `<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>`;
+    }
+
+    function initTheme() {
+      isDark = localStorage.theme === 'dark' || 
+               (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.body.classList.toggle('theme-dark', isDark);
+      document.body.classList.toggle('theme-light', !isDark);
+      updateThemeIcon();
+    }
+
+    function toggleTheme() {
+      isDark = !isDark;
+      localStorage.theme = isDark ? 'dark' : 'light';
+      document.body.classList.toggle('theme-dark', isDark);
+      document.body.classList.toggle('theme-light', !isDark);
+      updateThemeIcon();
+    }
+
+    function updateSaveButton(planetId) {
+      const isFav = favorites.includes(planetId);
+      const btn = document.getElementById('save-btn');
+      const icon = document.getElementById('save-icon');
+      if (!btn || !icon) return;
+      if (isFav) {
+        btn.classList.add('text-red-400');
+        btn.classList.remove('text-magic-purple');
+        icon.innerHTML = `<path fill-rule="evenodd" clip-rule="evenodd" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-2.21-.89-4.21-2.34-5.7L12 9.6l-4.66-4.3C8.89 4.21 10.59 3 12 3z" fill="currentColor"/>`;
+      } else {
+        btn.classList.add('text-magic-purple');
+        btn.classList.remove('text-red-400');
+        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />`;
+      }
+    }
+
+    async function fetchPlanets() {
+      try {
+        const res = await fetch(SOLAR_API);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        // Filter planets (exclude moons, asteroids, etc.)
+        return data.bodies.filter(b => 
+          b.isPlanet && 
+          b.englishName && 
+          b.diameter && 
+          b.mass
+        ).map(p => ({
+          id: p.id,
+          name: p.name,
+          englishName: p.englishName,
+          mass: p.mass?.massValue,
+          diameter: p.diameter,
+          moons: p.moons?.length || 0,
+          gravity: p.gravity,
+          discoveryDate: p.discoveryDate || 'Ancient times',
+          description: p.description || 'A mysterious world waiting to be explored.'
+        }));
+      } catch (err) {
+        console.warn('Using mock planets (API failed)');
+        return getMockPlanets(); // fallback
+      }
+    }
+
+    function getMockPlanets() {
+      return [
+        { id: 'earth', englishName: 'Earth', mass: 5.97, diameter: 12742, moons: 1, gravity: 9.8, discoveryDate: 'Ancient' },
+        { id: 'mars', englishName: 'Mars', mass: 0.64, diameter: 6779, moons: 2, gravity: 3.7, discoveryDate: 'Ancient' },
+        { id: 'jupiter', englishName: 'Jupiter', mass: 1898, diameter: 139820, moons: 95, gravity: 24.8, discoveryDate: 'Ancient' },
+        { id: 'saturn', englishName: 'Saturn', mass: 568, diameter: 116460, moons: 146, gravity: 10.4, discoveryDate: 'Ancient' }
+      ];
+    }
+
+    function buildTale(planet, ageGroup = 'little') {
+      const name = planet.englishName;
+      const moons = planet.moons;
+      const gravity = planet.gravity;
+      const diameter = planet.diameter;
+      let title, story, facts;
+      // Age-adaptive content
+      if (ageGroup === 'little') {
+        title = `The Day ${name} Winked at the Sun!`;
+        story = `
+          Once upon a time, in a quiet corner of the sky, ${name} stretched tall and gave the Sun a big, friendly wink!
+          <br><br>
+          “Hello, Sun!” said ${name}. “Today I have ${moons} moon${moons !== 1 ? 's' : ''} playing tag around me!”
+          <br><br>
+          The Sun smiled warmly and whispered, “You’re doing great, ${name}. Keep spinning and shining!”
+        `;
+      } else {
+        title = `${name}: Guardian of the Solar System`;
+        story = `
+          ${name} is a remarkable world, ${diameter.toLocaleString()} kilometers wide — that’s over ${Math.round(diameter / 12742)} times the size of Earth!
+          <br><br>
+          With ${moons} moons orbiting it, ${name} acts like a cosmic shepherd, using its strong gravity (${gravity} m/s²) to protect the inner planets from space rocks.
+          <br><br>
+          Scientists believe ${name} formed over 4.5 billion years ago — almost as old as the Sun itself!
+        `;
+      }
+      facts = [
+        `Name: ${name}`,
+        `Diameter: ${diameter.toLocaleString()} km`,
+        `Moons: ${moons}`,
+        `Gravity: ${gravity} m/s²`,
+        `Discovered: ${planet.discoveryDate}`,
+        `Fun Fact: ${getFunFact(name)}`
+      ];
+      return { id: planet.id, title, story, facts, planetName: name };
+    }
+
+    function getFunFact(name) {
+      const facts = {
+        Earth: "Earth is the only planet known to have life — and liquid water on its surface!",
+        Mars: "Mars has the tallest volcano in the solar system: Olympus Mons — 3x taller than Everest!",
+        Jupiter: "Jupiter spins so fast that a day there is only 10 hours long!",
+        Saturn: "Saturn is so light, it could float in a giant bathtub of water!"
+      };
+      return facts[name] || "It’s still full of mysteries waiting for you to discover!";
+    }
+
+    function renderTale(tale) {
+      if (!tale) return;
+      currentTale = tale;
+      document.getElementById('tale-content').innerHTML = `
+        <h2 class="text-2xl font-fredoka mb-3">${tale.title}</h2>
+        <div class="planet-icon bg-gradient-to-br from-blue-500 to-purple-600 w-24 h-24 rounded-full mx-auto mb-4"></div>
+        <div class="font-nunito text-space-gray leading-relaxed">${tale.story}</div>
+      `;
+      document.getElementById('facts-list').innerHTML = 
+        tale.facts.map(f => `<p>• ${f}</p>`).join('');
+      updateSaveButton(tale.id);
+    }
+
+    function renderSkyMap(planets) {
+      const container = document.getElementById('sky-map');
+      if (!container) return;
+      const top4 = planets.slice(0, 4); // Show first 4 planets
+      container.innerHTML = top4.map(p => `
+        <div class="planet-card" data-id="${p.id}">
+          <div class="planet-icon bg-gradient-to-br from-blue-500 to-purple-600 rounded-full"></div>
+          <h4>${p.englishName}</h4>
+          <p class="text-sm text-space-gray">${p.moons} moon${p.moons !== 1 ? 's' : ''}</p>
+        </div>
+      `).join('');
+      // Add click handlers
+      container.querySelectorAll('.planet-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.id;
+          const planet = planets.find(p => p.id === id);
+          if (planet) {
+            const tale = buildTale(planet, 'little');
+            renderTale(tale);
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      favorites = getFavorites();
+      try {
+        // Fetch data
+        const planets = await fetchPlanets();
+        // Build & render first tale (Earth)
+        const earth = planets.find(p => p.englishName === 'Earth');
+        if (earth) {
+          currentTale = buildTale(earth, 'little');
+          renderTale(currentTale);
+          renderSkyMap(planets);
+        }
+        
+        // Setup event listeners
+        document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+        document.getElementById('save-btn')?.addEventListener('click', () => {
+          if (currentTale) {
+            toggleFavorite(currentTale.id);
+            updateSaveButton(currentTale.id);
+          }
+        });
+        document.getElementById('narrate-btn')?.addEventListener('click', () => {
+          if (window.speechSynthesis) {
+            const utterance = new SpeechSynthesisUtterance(
+              currentTale?.story.replace(/<[^>]*>/g, '') || 'No tale to read.'
+            );
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+            speechSynthesis.speak(utterance);
+          }
+        });
+        document.getElementById('facts-toggle')?.addEventListener('click', () => {
+          const panel = document.getElementById('facts-panel');
+          panel.classList.toggle('hidden');
+          const btn = document.getElementById('facts-toggle');
+          btn.innerHTML = panel.classList.contains('hidden') ? '▼ Real Facts' : '▲ Hide Facts';
+        });
+
+      } catch (err) {
+        console.error('App init error:', err);
+        document.getElementById('tale-content').innerHTML = `
+          <p class="text-center text-red-400">🛸 Oops! Can't reach space right now.<br>Try again later!</p>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
+
